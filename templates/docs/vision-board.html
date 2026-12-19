@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision board</title>
+<meta name="claude:search" content="A scrolling vision board: north star, who it is for, what it could become, principles, landscape, business model, success measures, open questions, the idea parking lot and dropped ideas. Light and dark mode. The vision board doc is the source of truth; this page only shows what it says.">
+<style>
+:root{color-scheme:light dark;
+/* Brand: change colours and fonts here and nowhere else. */
+--bg:light-dark(#F6F7F9,#0F1115);--card:light-dark(#FFFFFF,#171A21);--ink:light-dark(#141821,#E8EBF0);
+--soft:light-dark(#566070,#98A2B3);--line:light-dark(#DCE0E6,#2A303B);--accent:light-dark(#3651D4,#8EA2FF);
+--warn:light-dark(#B7791F,#F0B95B);--purple:light-dark(#7A3FD1,#B48CFF);--blue:light-dark(#1F5FBF,#6FA8F0);
+--head:system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:ui-monospace,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,44px);max-width:22ch}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:1100px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--soft);max-width:62ch;margin-top:14px}
+.k{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:28px}
+.blank{color:var(--soft);font-size:15px;font-style:italic}
+.who{color:var(--soft);font-size:14px;margin-top:8px}
+.sug{border-left:3px solid var(--purple)}
+.sug .who{color:var(--purple)}
+.btn{font:700 15px/1 var(--head);padding:13px 18px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,.tog:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mark{font:800 20px var(--head);display:flex;align-items:center;gap:8px;text-decoration:none}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
+nav.scroll a{flex:none;text-decoration:none;font:600 13px var(--head);color:var(--soft);padding:8px 10px;border-radius:6px}
+nav.scroll a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:860px){nav.scroll{display:none}}
+.tog{display:flex;align-items:center;gap:2px;padding:4px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);cursor:pointer}
+.tog span{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;color:var(--soft);transition:background .25s,color .25s}
+.tog svg{width:18px;height:18px}
+:root:not([data-theme=dark]) .tog .s,:root[data-theme=dark] .tog .m{background:var(--accent);color:var(--bg)}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:6}
+@supports (animation-timeline:scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}@keyframes grow{to{transform:scaleX(1)}}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.note{display:inline-flex;gap:8px;align-items:center;font:600 13px var(--head);padding:8px 12px;border-radius:999px;max-width:100%;background:color-mix(in srgb,var(--warn) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--warn) 55%,transparent)}
+.hero h1{font-size:clamp(44px,7.5vw,88px);margin-top:22px;color:var(--accent)}
+.hero .tag{font:600 clamp(18px,2.2vw,22px)/1.35 var(--head);margin-top:16px;max-width:30ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chain{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b{display:block}.step span{color:var(--soft);font-size:15px}
+.step i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--head);font-style:normal;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.step.here{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+
+/* principles, landscape, lists */
+.list{display:grid;gap:10px;margin-top:28px}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.item::before{content:"\25CF";color:var(--accent);line-height:1.6}
+.item.q::before{content:"?";color:var(--warn);font-weight:700}
+.item.x::before{content:"\00D7";color:var(--soft)}
+.item.x b{text-decoration:line-through;color:var(--soft)}
+.comp{display:grid;gap:10px;margin-top:28px}
+.ci{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.ci b{font-family:var(--head)}.ci .what{color:var(--soft);font-size:15px}.ci .diff{font-size:15px;font-weight:600}
+@media(max-width:760px){.ci{grid-template-columns:minmax(0,1fr);gap:4px}}
+.big{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.35}
+.from{margin-top:22px;font-size:15px;color:var(--soft);max-width:70ch;border-left:3px solid var(--line);padding-left:14px}
+
+footer{background:light-dark(#141821,#08090C);color:#E8EBF0}
+footer .in{display:grid;gap:18px}
+footer ul{margin:0;padding-left:20px;opacity:.8;font-size:15px}
+footer .btn{background:#8EA2FF;border-color:#8EA2FF;color:#0F1115}
+footer .btn.sec{background:transparent;color:inherit;border-color:currentColor}
+
+/* scroll reveal: content is visible at load; motion only adds lift */
+@supports (animation-timeline:view()){
+ .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ @keyframes rise{from{transform:translateY(40px);opacity:.35}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark" href="#top"><i aria-hidden="true"></i><span id="mark"></span></a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#mvp">MVP</a><a href="#north">North star</a><a href="#who">Who</a><a href="#become">Could become</a><a href="#principles">Principles</a><a href="#landscape">Landscape</a><a href="#money">Business model</a><a href="#success">Success</a><a href="#questions">Open questions</a><a href="#parking">Parking lot</a>
+  </nav>
+  <button class="tog" id="tog" type="button" aria-label="Switch light or dark mode">
+    <span class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+    <span class="m"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></span>
+  </button>
+</header>
+
+<section class="band hero" id="top">
+  <div class="in">
+    <div>
+      <span class="note" id="note"><b>Vision board.</b> Nothing here is confirmed until it's approved for building.</span>
+      <h1 id="name"></h1>
+      <p class="tag" id="tag"></p>
+      <p class="lead" id="lead"></p>
+      <div class="row"><a class="btn" href="#problem">Start with the problem</a><a class="btn sec" href="#questions">Open questions</a></div>
+    </div>
+    <div class="chain" aria-label="How an idea becomes work">
+      <div class="step here"><i>1</i><div><b>Vision board</b><span>The problem first, then the MVP, then the ideas and the long view. No dates. You are here.</span></div></div>
+      <div class="step"><i>2</i><div><b>Roadmap</b><span>Once an idea is approved for building: an owner, a date and a way to check it's done.</span></div></div>
+      <div class="step"><i>3</i><div><b>Issue, then PR</b><span>One goal becomes an issue a builder can finish in one sitting.</span></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="problem"><div class="in">
+  <span class="k">The problem (draft)</span>
+  <h2 class="rv">The problem we're solving.</h2>
+  <p class="lead rv">Defined first. It will change, and that's fine.</p>
+  <div class="card rv" id="prob-s" style="margin-top:28px"></div>
+  <div class="grid" id="prob-g"></div>
+  <div class="list" id="prob-h"></div>
+</div></section>
+
+<section class="band" id="mvp"><div class="in">
+  <span class="k">The MVP (draft)</span>
+  <h2 class="rv">The smallest version that still solves it.</h2>
+  <p class="lead rv">If we want a race car, the MVP could be a bike, or skateboard.</p>
+  <div class="card rv" id="mvp-s" style="margin-top:28px"></div>
+  <div class="grid" id="mvp-g"></div>
+</div></section>
+
+<section class="band" id="north"><div class="in">
+  <span class="k">North star (draft)</span>
+  <h2 class="rv" id="h-north"></h2>
+  <div class="grid" id="north-g"></div>
+</div></section>
+
+<section class="band" id="who"><div class="in">
+  <span class="k">Who it's for</span>
+  <h2 class="rv" id="h-who"></h2>
+  <div class="list" id="who-l"></div>
+</div></section>
+
+<section class="band" id="become"><div class="in">
+  <span class="k" id="k-become"></span>
+  <h2 class="rv">The big bets.</h2>
+  <div class="grid" id="become-g"></div>
+</div></section>
+
+<section class="band" id="principles"><div class="in">
+  <span class="k">Principles</span>
+  <h2 class="rv">What we won't trade away.</h2>
+  <div class="list" id="prin-l"></div>
+  <p class="from rv" id="prin-from"></p>
+</div></section>
+
+<section class="band" id="landscape"><div class="in">
+  <span class="k">Landscape</span>
+  <h2 class="rv">Who else is out there.</h2>
+  <div class="comp" id="comp"></div>
+</div></section>
+
+<section class="band" id="money"><div class="in">
+  <span class="k">Business model</span>
+  <h2 class="rv">How it pays for itself.</h2>
+  <p class="lead rv" id="money-p"></p>
+  <div class="list" id="money-l"></div>
+</div></section>
+
+<section class="band" id="success"><div class="in">
+  <span class="k">Success measures</span>
+  <h2 class="rv">How we'd know it's working.</h2>
+  <div class="list" id="succ-l"></div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <span class="k">Open questions</span>
+  <h2 class="rv">Still open.</h2>
+  <div class="list" id="qs"></div>
+</div></section>
+
+<section class="band" id="parking"><div class="in">
+  <span class="k">Idea parking lot</span>
+  <h2 class="rv">Parked, not approved.</h2>
+  <div class="list" id="park"></div>
+  <span class="k" style="margin-top:40px">Dropped ideas</span>
+  <div class="list" id="dropped" style="margin-top:0"></div>
+</div></section>
+
+<footer class="band">
+  <div class="in">
+    <h2>This is a living vision.</h2>
+    <p style="opacity:.8;max-width:62ch">The editable version lives in the vision board doc, where ideas get added, crossed out and answered. Nothing here becomes an issue or code until it's approved for building. The next few months, with owners and dates, live on the roadmap.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="vision-board.md">Open the vision doc</a><a class="btn sec" href="roadmap.html">See the roadmap</a></div>
+    <ul id="src"></ul>
+    <p style="opacity:.6;font-size:14px" id="asof"></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== BOARD: mirrors docs/vision-board.md. Change the doc first, then this block. =====
+   Text fields are plain strings. "who" is the person's name in brackets, like (Sam), or Suggestion (Claude).
+   An empty list or string shows as "Not written yet." on the page. */
+const BOARD={
+ product:"{{Product}}",
+ asOf:"{{date}}",
+ approver:"",     /* who approves building, from the doc */
+ tagline:"",
+ summary:"",
+ problem:{statement:"",who:"",whoHas:"",today:"",evidence:""},
+ problemHistory:[],  /* {text:"",when:"",why:"",who:""} older problem statements, newest first */
+ mvp:{text:"",who:"",leavesOut:"",solvedWhen:""},
+ north:[
+  {label:"What {{Product}} is",text:"",who:""},
+  {label:"What it's for",text:"",who:""}],
+ who:[],          /* {text:"",who:""} */
+ become:[],       /* {title:"",text:"",who:""} */
+ principles:[],   /* {text:"",who:""} */
+ principlesFrom:"",  /* optional note under Principles, e.g. where they started */
+ landscape:[],    /* {name:"",what:"",diff:""} */
+ money:{status:"Not decided.",options:[]},  /* options: {text:"",who:""} */
+ success:[],      /* {text:"",who:""} */
+ questions:[],    /* plain strings */
+ parking:[],      /* {text:"",who:""} */
+ dropped:[],      /* {text:"",when:"",why:"",who:""} */
+ sources:[]       /* {title:"",url:""} */
+};
+/* ===== end BOARD ===== */
+
+const R=document.documentElement,K="vision-board-theme",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BL='<p class="blank">Not written yet.</p>';
+const isSug=w=>/suggestion/i.test(w||"");
+const who=w=>w?`<p class="who">${esc(w)}</p>`:"";
+const items=(id,list,f)=>{$(id).innerHTML=list.length?list.map(f).join(""):BL};
+const item=(x,cls="")=>`<div class="item ${cls} rv"><div><span>${esc(x.text)}</span>${who(x.who)}</div></div>`;
+
+const N=BOARD.product;
+document.title=`${N} vision board`;
+$("mark").textContent=N;$("name").textContent=N;
+$("h-north").textContent=`What ${N} is, and why.`;$("h-who").textContent=`Who ${N} is for.`;$("k-become").textContent=`What ${N} could become`;
+$("tag").textContent=BOARD.tagline||"Not written yet.";
+$("lead").textContent=BOARD.summary||"The vision isn't written yet. This page fills in as the vision board doc does.";
+const field=(label,text)=>`<div class="card rv"><h3>${esc(label)}</h3>${text?`<p style="margin-top:8px">${esc(text)}</p>`:`<p class="blank" style="margin-top:8px">Not written yet.</p>`}</div>`;
+const pr=BOARD.problem,mv=BOARD.mvp;
+$("prob-s").innerHTML=pr.statement?`<p class="big">${esc(pr.statement)}</p>${who(pr.who)}`:'<p class="blank">No problem statement yet. This is the first thing the board defines.</p>';
+$("prob-g").innerHTML=field("Who has it",pr.whoHas)+field("What they do today, and what it costs them",pr.today)+field("How we know",pr.evidence);
+$("prob-h").innerHTML=BOARD.problemHistory.length?'<span class="k" style="margin-top:20px">Problem history</span>'+BOARD.problemHistory.map(d=>`<div class="item x rv"><div><b>${esc(d.text)}</b><p class="who">Changed ${esc(d.when)}${d.why?". "+esc(d.why):""}${d.who?" "+esc(d.who):""}</p></div></div>`).join(""):"";
+$("mvp-s").innerHTML=mv.text?`<p class="big">${esc(mv.text)}</p>${who(mv.who)}`:'<p class="blank">No MVP yet. It comes right after the problem.</p>';
+$("mvp-g").innerHTML=field("What it leaves out",mv.leavesOut)+field("We'll know it solved the problem when",mv.solvedWhen);
+$("north-g").innerHTML=BOARD.north.map(n=>`<div class="card rv${isSug(n.who)?" sug":""}"><h3>${esc(n.label)}</h3>${n.text?`<p style="margin-top:8px">${esc(n.text)}</p>`:`<p class="blank" style="margin-top:8px">Not written yet.</p>`}${who(n.who)}</div>`).join("");
+items("who-l",BOARD.who,x=>item(x));
+$("become-g").innerHTML=BOARD.become.length?BOARD.become.map(b=>`<div class="card rv${isSug(b.who)?" sug":""}"><h3>${esc(b.title)}</h3><p style="margin-top:8px;color:var(--soft)">${esc(b.text)}</p>${who(b.who)}</div>`).join(""):BL;
+items("prin-l",BOARD.principles,x=>item(x));
+$("prin-from").textContent=BOARD.principlesFrom;$("prin-from").hidden=!BOARD.principlesFrom;
+if(BOARD.approver)$("note").innerHTML=`<b>Vision board.</b> Nothing here is confirmed until ${esc(BOARD.approver)} approves it for building.`;
+$("comp").innerHTML=BOARD.landscape.length?BOARD.landscape.map(c=>`<div class="card ci rv"><b>${esc(c.name)}</b><span class="what">${esc(c.what)}</span><span class="diff">${esc(c.diff)}</span></div>`).join(""):'<p class="blank">Not researched yet.</p>';
+$("money-p").textContent=BOARD.money.status;
+$("money-l").innerHTML=BOARD.money.options.map(x=>item(x)).join("");
+items("succ-l",BOARD.success,x=>item(x));
+$("qs").innerHTML=BOARD.questions.length?BOARD.questions.map(q=>`<div class="item q rv"><div>${esc(q)}</div></div>`).join(""):'<p class="blank">None yet.</p>';
+$("park").innerHTML=BOARD.parking.length?BOARD.parking.map(x=>item(x)).join(""):'<p class="blank">Empty.</p>';
+$("dropped").innerHTML=BOARD.dropped.length?BOARD.dropped.map(d=>`<div class="item x rv"><div><b>${esc(d.text)}</b><p class="who">Dropped ${esc(d.when)}${d.why?". "+esc(d.why):""}${d.who?" "+esc(d.who):""}</p></div></div>`).join(""):'<p class="blank">None yet.</p>';
+$("src").innerHTML=BOARD.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join("");
+const [y,m,d]=BOARD.asOf.split("-").map(Number);
+$("asof").textContent=`Draft as of ${new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}. Words in quotes are the speaker's own.`;
+
+const set=t=>{R.dataset.theme=t;try{localStorage.setItem(K,t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+if(saved)R.dataset.theme=saved;
+$("tog").addEventListener("click",()=>{
+ const cur=R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ set(cur==="dark"?"light":"dark");
+});
+}
+</script>
+</body>
+</html>
