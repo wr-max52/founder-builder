@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: Write a GitHub issue for this repo from an approved idea or roadmap goal, and later the PR that closes it. Use when asked to write, file, draft, scope or split an issue, a feature, an epic or a milestone, when a roadmap check-in turns up work with no issue, or when asked to build an issue into a PR. Checks open issues and recent PRs first, builds the request out of what the repo already has, asks follow-up questions to settle must-haves and could-haves, and keeps the expensive changes to a minimum.
+description: Write a GitHub issue for this repo from an approved idea or roadmap goal. Use when asked to write, file, draft, scope or split an issue, a feature, an epic or a milestone, or when a roadmap check-in turns up work with no issue. For building the issue into a PR, use open-pr. Checks open issues and recent PRs first, builds the request out of what the repo already has, asks follow-up questions to settle must-haves and could-haves, and keeps the expensive changes to a minimum.
 ---
 
 # Writing an issue
@@ -62,7 +62,7 @@ The flow is fixed: idea, approved for building, issue, then a draft PR that clos
 7. **Draft the issue** in the format below and show it.
 8. **Create it** once they okay it, with labels. If it's big, make it an epic with a few issues that each work on their own.
 
-You only write the issue. Do not start building it until someone asks for the PR.
+You only write the issue. Do not start building it. When someone asks for the build, hand off to the open-pr skill.
 
 ## Look at what's being built already [Coaching: keep]
 
@@ -177,42 +177,4 @@ Find or write the one key failing test before building the fix, and put it in th
 
 # Writing the PR [Coaching: keep]
 
-When someone asks for the build:
-
-1. **Read the issue and its comments.** Note its must, should and could haves and anything in "Not in this issue". Read the issues and PRs it links to.
-2. **Check nothing has moved.** Open the files under "Built from" and make sure they still look the way the issue says. If `main` changed something it depends on, say so before building.
-3. **Branch** off the latest `main`: `feature/<short-name>` or `fix/<short-name>`. One issue per branch. If the issue says "Built on #N", branch off that PR's branch and say so.
-4. **Bugs: failing test first**, as above.
-5. **Build** the must haves, then the should haves. A could have only if it's cheap. Follow the code around you.
-6. **Check it** with the repo's own tests and by walking every line of "Done looks like". Name anything you couldn't run.
-7. **Stay in scope.** Anything found along the way goes in a new issue, not this PR.
-8. **Open it as a draft** and review it together. Whoever **How work gets built** in `docs/roadmap.md` names does the merge.
-
-```markdown
-<Title: Area: what changed, in the user's terms>
-
-> "<their words>"   (Name, or: paraphrased from #N)
-
-Closes #N.   (and "Built on #M. Merge that first." when it is)
-
-## What changed
-* **Bold lead-in:** one change the user can see, and the file it lives in.
-* Should haves: each one done, or why it was skipped.
-* Could haves: which came along.
-
-## Screenshots
-Before and after for anything visual.
-
-## Checked
-* Each line of "Done looks like", and how you checked it.
-* Bugs: the failing test by name, failing before the fix and passing after.
-* Not checked: anything you skipped, and why.
-
-## Found along the way
-* New issues opened for anything out of scope (#N), or leave this out.
-
-## Leaves behind
-One line: what the next builder can reuse.
-```
-
-Rules: one PR closes one issue. If a line of "Done looks like" isn't in the PR, say so at the top of "What changed". Never claim a check you didn't run.
+When someone asks for the build, use the [open-pr skill](../open-pr/SKILL.md). It covers the branch, the failing test for bugs, the checks, the PR format and what happens after review.
