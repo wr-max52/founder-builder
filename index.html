@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founder Builder: from an idea to a pull request</title>
+<meta name="description" content="Four skills for Claude that take an idea to working software: vision board, roadmapping, write-issue and open-pr. Problem first, then the MVP.">
+<meta property="og:title" content="Founder Builder">
+<meta property="og:description" content="Are you building from an idea? Four skills for Claude that take you from the problem to a pull request.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7F9,#0F1115);--card:light-dark(#FFFFFF,#171A21);--ink:light-dark(#141821,#E8EBF0);
+--soft:light-dark(#566070,#98A2B3);--line:light-dark(#DCE0E6,#2A303B);--accent:light-dark(#3651D4,#8EA2FF);
+--c1:light-dark(#3651D4,#8EA2FF);--c2:light-dark(#0E7C7C,#5FD7D7);--c3:light-dark(#C2410C,#FB923C);--c4:light-dark(#7A3FD1,#B48CFF)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1080px;margin-inline:auto;padding-inline:max(5vw,18px)}
+section{padding-block:clamp(48px,8vw,96px);border-bottom:1px solid var(--line)}
+.k{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 system-ui,sans-serif;padding:15px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none;min-height:48px}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.mark i{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+
+.hero{padding-top:clamp(32px,6vw,72px)}
+.hero h1{font-size:clamp(40px,7.5vw,84px);font-weight:800;max-width:14ch}
+.hero .lead{color:var(--ink);opacity:.85}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.who span{font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:32px}
+.gap{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px}
+.gap b{display:block;font-size:17px;margin-bottom:6px}
+.gap p{color:var(--soft);font-size:16px}
+
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:32px;counter-reset:s}
+@media(max-width:760px){.chain{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 16px 16px 56px;font-weight:700}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-size:15px}
+.step small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+.mvp{margin-top:32px;border-left:4px solid var(--accent);padding:6px 0 6px 18px;font-size:clamp(19px,2.4vw,24px);font-weight:700;max-width:40ch}
+.mvp small{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-top:8px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:32px}
+.card{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.ic svg{width:28px;height:28px}
+.card h3{font-size:21px}
+.card .tag{font-size:13px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.card p{color:var(--soft);font-size:16px}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+
+.adapt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+
+.cta{text-align:center;border-bottom:0}
+.cta h2{font-size:clamp(30px,5vw,48px)}
+.cta .lead{margin-inline:auto}
+.cta .row{justify-content:center}
+.url{margin-top:18px;font:500 15px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);word-break:break-all}
+.toast{margin-top:12px;min-height:24px;font-weight:700;color:var(--c2)}
+footer{padding-block:28px;color:var(--soft);font-size:14px;text-align:center}
+h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="in top">
+  <a class="mark" href="#"><i aria-hidden="true"></i>Founder Builder</a>
+  <a class="btn sec" href="https://github.com/wr-max52/founder-builder">GitHub</a>
+</div>
+
+<section class="hero">
+  <div class="in">
+    <span class="k">Four skills for Claude</span>
+    <h1>Are you building from an idea?</h1>
+    <p class="lead">Founder Builder takes you from the problem to a pull request, one step at a time. It fills in the technical gaps for business-focused people and the business gaps for engineers, and it teaches both to people who are just starting.</p>
+    <div class="who" aria-label="Who it's for">
+      <span>Corporate Product Owners in the SDLC</span>
+      <span>Solo founders with 20 years in software</span>
+      <span>First-time builders</span>
+    </div>
+    <div class="row">
+      <a class="btn" href="#skills">See the four skills</a>
+      <a class="btn sec" href="#agent">Give it to my agent</a>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="in">
+    <span class="k">The problem</span>
+    <h2>Most builds start with a feature list. This starts with the problem.</h2>
+    <p class="lead">A cool idea, or a prototype that's already half built, is where most projects begin. The work wanders when nobody has said what problem it solves, or what the smallest thing is that solves it. Founder Builder asks those questions first, then keeps every later step tied to the answers.</p>
+    <div class="gaps">
+      <div class="gap"><b>Business-focused?</b><p>It handles the technical side: issues a builder can finish, branches, checks, and PRs, with each step explained.</p></div>
+      <div class="gap"><b>An engineer?</b><p>It handles the business side: who has the problem, what it costs them, the MVP and what's worth building next.</p></div>
+      <div class="gap"><b>Just starting?</b><p>It asks how much you've built and run, then teaches as it goes, and it explains less as you learn more.</p></div>
+    </div>
+    <p class="mvp">"The smallest least capable version of the idea that still solves the problem. If we want a race car, the MVP could be a bike, or skateboard."<small>How the vision board defines the MVP, right after the problem.</small></p>
+    <div class="chain" aria-label="The chain">
+      <div class="step" style="--c:var(--c1)">Vision board<small>the problem, then the MVP</small></div>
+      <div class="step" style="--c:var(--c2)">Roadmap<small>goals for the next few months</small></div>
+      <div class="step" style="--c:var(--c3)">Issue<small>one goal, one sitting</small></div>
+      <div class="step" style="--c:var(--c4)">Pull request<small>built, checked, reviewed</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="in">
+    <span class="k">The four skills</span>
+    <h2>Each one does one job, then hands off to the next.</h2>
+    <div class="cards">
+      <article class="card" style="--c:var(--c1)">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></div>
+        <span class="tag">Step 1 · vision-board</span>
+        <h3>Vision board</h3>
+        <p>Starts every project by defining the problem with leading questions, from a raw idea or by taking apart something already built. Then it shapes the MVP, then the ideas and the long view.</p>
+        <ul><li>No dates, no tickets</li><li>A doc plus a page styled to your product</li></ul>
+      </article>
+      <article class="card" style="--c:var(--c2)">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg></div>
+        <span class="tag">Step 2 · roadmapping</span>
+        <h3>Roadmapping</h3>
+        <p>Turns what's been decided into goals for the next few months, each with an owner, a date and a way to check it's done. Check-ins read GitHub, so nothing goes quietly late.</p>
+        <ul><li>A changelog of every moved date</li><li>A timeline page, calendar and open questions</li></ul>
+      </article>
+      <article class="card" style="--c:var(--c3)">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 11h6"/><path d="M9 15h4"/></svg></div>
+        <span class="tag">Step 3 · write-issue</span>
+        <h3>Write-issue</h3>
+        <p>Turns one goal into a GitHub issue a builder can finish in one sitting. It builds from what the repo already has and asks questions until must-haves and could-haves are clear.</p>
+        <ul><li>Opens with the asker's own words</li><li>Big asks become an epic of small issues</li></ul>
+      </article>
+      <article class="card" style="--c:var(--c4)">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 15.5V11a4 4 0 0 0-4-4h-3"/><path d="M13 4.5L10.5 7 13 9.5"/></svg></div>
+        <span class="tag">Step 4 · open-pr</span>
+        <h3>Open-PR</h3>
+        <p>Builds the issue, runs the checks and opens a draft PR that says what was checked and what wasn't. A bug fix starts with the one test that fails.</p>
+        <ul><li>No issue, no PR</li><li>Teaches what a reviewable PR looks like</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="adapts">
+  <div class="in">
+    <span class="k">Fits the person and the project</span>
+    <h2>It asks before it teaches.</h2>
+    <div class="adapt">
+      <div class="gap"><b>First use</b><p>It looks at the repo, then asks about your technical experience, your business experience and how far along the project is. When those change, it updates them and tells you.</p></div>
+      <div class="gap"><b>Two kinds of text</b><p>Coaching is the method and stays the same everywhere. Setup belongs to your project and gets filled in the first time each skill runs.</p></div>
+      <div class="gap"><b>Drop it in any repo</b><p>Copy the skills into <code>.claude/skills/</code> and the templates into <code>docs/</code>. The pages take your product's colours and logo on first use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="agent">
+  <div class="in">
+    <h2>Hand it to your agent.</h2>
+    <p class="lead">Give Claude the repo link and ask it to set up Founder Builder in your project. Then start with the vision board.</p>
+    <div class="row">
+      <button class="btn" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the link for my agent</button>
+    </div>
+    <p class="url" id="url">https://github.com/wr-max52/founder-builder</p>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>Founder Builder · <a href="https://github.com/wr-max52/founder-builder">github.com/wr-max52/founder-builder</a></footer>
+
+<script>
+{
+const link="https://github.com/wr-max52/founder-builder";
+const toast=document.getElementById("toast");
+const done=()=>{toast.textContent="Copied. Paste it to your agent.";setTimeout(()=>toast.textContent="",3000)};
+const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("url"));const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ok?done():toast.textContent="Select the link above and copy it."};
+document.getElementById("copy").addEventListener("click",()=>{
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link).then(done,fallback)}else fallback();
+});
+}
+</script>
+</body>
+</html>
