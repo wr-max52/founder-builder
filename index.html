@@ -69,7 +69,8 @@ section{padding-block:clamp(48px,8vw,96px);border-bottom:1px solid var(--line)}
 .cta h2{font-size:clamp(30px,5vw,48px)}
 .cta .lead{margin-inline:auto}
 .cta .row{justify-content:center}
-.url{margin-top:18px;font:500 15px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);word-break:break-all}
+.prompt{margin:28px auto 0;max-width:760px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;font:500 14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.note{margin-top:14px;font-size:15px;color:var(--soft)}
 .toast{margin-top:12px;min-height:24px;font-weight:700;color:var(--c2)}
 footer{padding-block:28px;color:var(--soft);font-size:14px;text-align:center}
 h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
@@ -93,9 +94,11 @@ h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
       <span>First-time builders</span>
     </div>
     <div class="row">
-      <a class="btn" href="#skills">See the four skills</a>
-      <a class="btn sec" href="#agent">Give it to my agent</a>
+      <button class="btn copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the link for my agent</button>
+      <a class="btn sec" href="#skills">See the four skills</a>
     </div>
+    <p class="note">Copies a setup prompt with the link in it. <a href="#agent">See what it says</a>.</p>
+    <p class="toast" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -173,12 +176,37 @@ h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
 <section class="cta" id="agent">
   <div class="in">
     <h2>Hand it to your agent.</h2>
-    <p class="lead">Give Claude the repo link and ask it to set up Founder Builder in your project. Then start with the vision board.</p>
+    <p class="lead">The button copies this prompt with the link in it. Paste it to Claude in your project. It checks the repo, grabs the files, puts them in place and starts with the vision board.</p>
+    <pre class="prompt" id="prompt">Set up Founder Builder in this project: https://github.com/wr-max52/founder-builder
+
+It's four Claude skills that take a product from an idea to a pull request, in order: vision-board, roadmapping, write-issue, open-pr.
+
+Check first:
+1. Find the repo root. If this isn't a git repo, ask me before going on.
+2. Read the README and any CLAUDE.md or AGENTS.md. Their rules win over the skills.
+3. Look in .claude/skills/ and docs/. If a file with the same name is already there, don't overwrite it. Show me the difference and ask.
+4. Note any logo, colours or fonts the product already has. The skills use them later.
+
+Grab these files from the main branch (raw: https://raw.githubusercontent.com/wr-max52/founder-builder/main/PATH) and put them here:
+- skills/vision-board/SKILL.md → .claude/skills/vision-board/SKILL.md
+- skills/roadmapping/SKILL.md → .claude/skills/roadmapping/SKILL.md
+- skills/write-issue/SKILL.md → .claude/skills/write-issue/SKILL.md
+- skills/open-pr/SKILL.md → .claude/skills/open-pr/SKILL.md
+- templates/docs/vision-board.md → docs/vision-board.md
+- templates/docs/vision-board.html → docs/vision-board.html
+- templates/docs/roadmap.md → docs/roadmap.md
+- templates/docs/roadmap.html → docs/roadmap.html
+
+Then:
+1. In the four docs, replace {{Product}} with the product's name, {{owner/repo}} with this GitHub repo, and {{date}} with today (like "Dec 19, 2026" in the .md files and 2026-12-19 in the .html files).
+2. Leave every [Coaching: keep] section as it is. Leave the [Setup: fill in on first use] sections and the setup lines in the docs for the first sessions to fill with me.
+3. Don't restyle the pages yet. The skills do that on first use.
+4. Don't commit or push unless I say so.
+5. Tell me what you added, then start a vision session with the vision-board skill: the setup questions first, then the problem.</pre>
     <div class="row">
-      <button class="btn" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the link for my agent</button>
+      <button class="btn copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the link for my agent</button>
     </div>
-    <p class="url" id="url">https://github.com/wr-max52/founder-builder</p>
-    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <p class="toast" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -186,12 +214,16 @@ h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
 
 <script>
 {
-const link="https://github.com/wr-max52/founder-builder";
-const toast=document.getElementById("toast");
-const done=()=>{toast.textContent="Copied. Paste it to your agent.";setTimeout(()=>toast.textContent="",3000)};
-const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("url"));const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ok?done():toast.textContent="Select the link above and copy it."};
-document.getElementById("copy").addEventListener("click",()=>{
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link).then(done,fallback)}else fallback();
+const box=document.getElementById("prompt");
+const text=box.textContent;
+const say=(t,msg)=>{t.textContent=msg;setTimeout(()=>{if(t.textContent===msg)t.textContent=""},3500)};
+document.querySelectorAll(".copy").forEach(btn=>{
+  const t=btn.closest(".in").querySelector(".toast");
+  const done=()=>say(t,"Copied. Paste it to your agent.");
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ok?done():say(t,"Select the prompt below and copy it.")};
+  btn.addEventListener("click",()=>{
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
+  });
 });
 }
 </script>
