@@ -37,6 +37,11 @@ Match the setup's experience levels. Never talk down; just choose what to explai
 * **Some:** skip the basics and name the trade-offs between options.
 * **Experienced:** be brief, name files and parts directly, and push back on scope.
 
+Technical and business levels can differ, so lean on the weaker side:
+
+* **Stronger on tech than business (an engineer):** ask who will see this and when. Every issue names the demo or conversation it makes possible. Put each choice the issue leaves to the builder under "Decisions for the builder", with the options, so it gets presented and not guessed.
+* **Stronger on business than tech (not a builder):** walk the roadmap goal into issues in build order, one screen or one change each, and say what they can click through when each lands. Fill "Safety" in every issue, and keep the issue on the lowest rung of Expensive changes.
+
 Check the issue serves the problem and the MVP on the vision board. Work that's past the MVP while the MVP isn't built yet gets said out loud before it's written.
 
 ## The idea [Coaching: keep]
@@ -157,6 +162,12 @@ The parts and files it rides on, and the rung from Expensive changes.
 
 # What this leaves behind
 One line: what the next issue can reuse.
+
+# Decisions for the builder
+* Only when a choice is left open: the options, the trade-off, and which one you'd pick. The builder presents these before building.
+
+# Safety
+* Only when the issue touches sign-in, permissions, payments, people's data, secrets or anything live: what must stay protected, and how to check it.
 
 # Not in this issue
 * Nice-to-haves and deferred pieces, and where they belong.
