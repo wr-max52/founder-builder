@@ -40,6 +40,28 @@ Match the setup's experience levels. Never talk down; just choose what to explai
 
 A project that's **just an idea** usually has one or two goals: define the problem and build the MVP. Don't fill the roadmap ahead of the vision board.
 
+### Which side to push [Coaching: keep]
+
+Technical and business levels can differ, and the roadmap does a different job for each. Read both setup lines and lean on the weaker side.
+
+**Stronger on tech than business (an engineer).** The build is rarely what runs late. The business is. Roadmap more, and push the business timeline:
+
+* **Put a date on the MVP in front of people.** The first goal after "build the MVP" is a `human` goal to show it to real people, with a count and a date ("Demo to 5 people who have the problem"). If the roadmap has build goals and no demo goal, say so first.
+* **Pair every build goal with a human goal.** Each thing built gets a goal that puts it in front of someone: a demo, a conversation, a pilot, an ask for money. A build goal with no pair gets a *Suggestion (Claude)* for one.
+* **Give the business angle its own goals:** who pays, how much, how they find the product, and what they use today. Each gets an owner, a date and a "Done when", like a build.
+* **Challenge polish before proof.** When a build goal pushes the first demo later, ask what could be cut or done by hand so people see it sooner. Name the cost in days.
+* **Ask what the last demo changed.** At every check-in, log what people said (counts, not private details) and which goal it moved.
+
+**Stronger on business than tech (not a builder).** They know what they want and by when. The gap is the path from a goal to working code, so turn the roadmap into issues and implementation with care:
+
+* **No build goal without a path.** Each `build` goal in Now or Next is broken into small issues, in the order they get built, with the [write-issue skill](../write-issue/SKILL.md). One screen or one change each.
+* **Say each issue in the user's terms,** what depends on what, and what they will be able to click through when it lands. That is how they check it without reading code.
+* **One at a time.** Finish an issue with the [open-pr skill](../open-pr/SKILL.md) before starting the next, so there is always something working to look at.
+* **Dates follow the issues.** Don't agree a build date until its issues exist. If the issues add up to more than the date allows, say so and offer what to cut.
+* **Keep the build inside the MVP.** Flag any goal that adds a part the MVP doesn't need (see Guardrails in the open-pr skill).
+
+**New to both:** do both, slowly, one or two goals at a time. **Experienced in both:** run it fast and push on soft dates.
+
 ## What the roadmap is [Coaching: keep]
 
 The roadmap is the product's calendar and goal sheet, for the business and the build together.
@@ -94,11 +116,11 @@ Go one step at a time and keep it moving. The person should leave with fewer ope
    * the build: the newest commits on `main`, and any step a merged PR asks for that GitHub can't show (a migration, a deploy, a dashboard setting).
    * **Verify, don't ask, what GitHub can show.** Check each goal's "Done when" against its issues: if they're closed by merged PRs, the goal is done. Only human steps, and live steps nothing can show, get a question, asked in plain English about what should have happened.
 3. **Render the page and show it.** Once the check is done, and before any suggestions or questions, show the person the roadmap as a rendered page, not as code. Where you have a browser pane, open `docs/roadmap.html` by its `file://` path and take a screenshot to make sure it drew. Otherwise send the file to render. Then give a three-line read that uses what the check found: what's late, what's due in the next 14 days, and who has an action waiting. Name anything the check found that the page doesn't show yet.
-4. **Suggest updates.** List what you'd change and why, each labeled *Suggestion (Claude)*: goals to mark `done`, dates that look like they'll slip, new issues or epics that belong under a goal, goals with no issue yet, and issues that don't fit any goal. For a new build idea, give the business reason first, then the whole plan. Let the person accept, change or skip each one.
+4. **Suggest updates.** List what you'd change and why, each labeled *Suggestion (Claude)*: goals to mark `done`, dates that look like they'll slip, new issues or epics that belong under a goal, goals with no issue yet, and issues that don't fit any goal. For a new build idea, give the business reason first, then the whole plan. Add what **Which side to push** calls for: for an engineer, the missing demo, human and business goals; for someone who isn't a builder, the build goals with no issues yet. Let the person accept, change or skip each one.
 5. **Ask about upcoming deadlines.** For every goal due in the next 14 days, ask its owner (or the person on their behalf): on track, at risk, or moving? If moving, to when and why?
 6. **Ask about the human steps.** For each `human` goal that's due or in progress, ask whether it happened: interviews held, people found, messages sent, things bought, conversations had. Record what happened in the log (counts and names of places, not private details about people), and mark it `done` or re-date it.
 7. **Push the open questions.** Start with the oldest. Ask the owner for an answer in a sentence. If the answer is someone else's call, it's a proposal, not an answer: keep the question open with that person as owner, give them a goal with an action flag, and log the hand-off. When one is answered, remove it from Open questions and log the answer in the owner's words. Name any new questions the check-in raised and add them with an owner and today's date.
-8. **Suggest new issues or an epic.** After the check-in and the questions, offer to write the work they turned up with the [write-issue skill](../write-issue/SKILL.md): an issue for each goal with no issue yet and each answer that created work, or one epic when several issues serve one goal. Go in this order: questions first, then drafts, then file only on the person's okay. Anything from the vision board still needs approval for building first. Link each new issue or epic from its goal and log it.
+8. **Suggest new issues or an epic.** After the check-in and the questions, offer to write the work they turned up with the [write-issue skill](../write-issue/SKILL.md): an issue for each goal with no issue yet and each answer that created work, or one epic when several issues serve one goal. Go in this order: questions first, then drafts, then file only on the person's okay. For someone who isn't a builder this step is not optional: walk each Now and Next build goal into its issues, in build order, before the check-in ends. Anything from the vision board still needs approval for building first. Link each new issue or epic from its goal and log it.
 9. **Propose the edit, then write it** once the person agrees, in this order:
    1. `docs/roadmap.md`: the Timeline rows, Inferred, Open questions, Dropped goals, a new Changelog line at the top, and the "Last changed" date.
    2. `docs/roadmap.html`: the `DATA` block to match, field for field (people, goals, questions, the newest changelog lines, `asOf`, `checkin`). Change content, not style, unless asked.
@@ -124,4 +146,6 @@ Go one step at a time and keep it moving. The person should leave with fewer ope
 * Anyone can open the page and know, in a minute, what's late, what's next and what they owe.
 * The Changelog tells the story of every slip and decision without anyone having to remember it.
 * Open questions get answered or turned into issues, not left to age.
+* An engineer's roadmap has a date for the MVP in front of people, and as many human goals as build goals.
+* A non-builder's roadmap has every near build goal broken into small issues, in order.
 * The doc and the page say the same thing, and the doc is never behind.
